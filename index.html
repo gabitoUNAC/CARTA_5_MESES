@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¡Felices 5 Meses, Mi Amor!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <button id="music-btn" class="music-btn hidden" title="Pausar/Reproducir música">
+        🎵 <span id="music-text">Música</span>
+    </button>
+    <audio id="bg-music" autoplay loop>
+        <source src="assets/Cancion_favorita.mpeg" type="audio/mpeg">
+    </audio>
+
+    <main id="envelope-screen" class="screen active">
+        <svg class="heart-decoration heart-left" viewBox="0 0 140 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <linearGradient id="heartGradPink" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffb3c6"/>
+                    <stop offset="100%" stop-color="#ff4d6d"/>
+                </linearGradient>
+                <linearGradient id="heartGradDark" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff758f"/>
+                    <stop offset="100%" stop-color="#c9184a"/>
+                </linearGradient>
+                <linearGradient id="heartGradSoft" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffe5ec"/>
+                    <stop offset="100%" stop-color="#ff8fab"/>
+                </linearGradient>
+            </defs>
+            <path d="M52 108C52 108 18 85 18 60C18 47 28 38 40 38C46 38 50 42 52 46C54 42 58 38 64 38C76 38 86 47 86 60C86 85 52 108 52 108Z" fill="url(#heartGradPink)" transform="rotate(-14 52 73)"/>
+            <path d="M98 62C98 62 78 49 78 35C78 27 84 22 91 22C94.5 22 97 24.5 98 27C99 24.5 101.5 22 105 22C112 22 118 27 118 35C118 49 98 62 98 62Z" fill="url(#heartGradSoft)" transform="rotate(12 98 42)"/>
+            <path d="M96 132C96 132 74 118 74 102C74 93 80.5 87 88 87C92 87 94.5 89.5 96 92C97.5 89.5 100 87 104 87C111.5 87 118 93 118 102C118 118 96 132 96 132Z" fill="url(#heartGradDark)" transform="rotate(8 96 109)"/>
+            <path d="M44 30C44 30 34 23 34 16C34 12.5 37 9.5 40.5 9.5C42 9.5 43.5 10.5 44 12C44.5 10.5 46 9.5 47.5 9.5C51 9.5 54 12.5 54 16C54 23 44 30 44 30Z" fill="#ff758f" opacity="0.85" transform="rotate(-18 44 20)"/>
+            <path d="M118 68L120.5 75.5L128 78L120.5 80.5L118 88L115.5 80.5L108 78L115.5 75.5L118 68Z" fill="#d4af37" opacity="0.75"/>
+            <path d="M56 124L57.8 129.2L63 131L57.8 132.8L56 138L54.2 132.8L49 131L54.2 129.2L56 124Z" fill="#d4af37" opacity="0.65"/>
+            <circle cx="24" cy="112" r="3" fill="#ff8fab" opacity="0.6"/>
+            <circle cx="72" cy="18" r="2.5" fill="#d4af37" opacity="0.5"/>
+        </svg>
+
+        <div class="details-container">
+            <div class="envelope-wrapper" id="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-pocket"></div>
+                <div class="envelope-letter-preview">
+                    <p>Para ti mi princesa hermosa ❤️</p>
+                </div>
+                <div class="wax-seal">
+                    <span>Feliz 5</span>
+                    <small>MESES</small>
+                </div>
+            </div>
+            <p class="tap-hint">Mi amor, toca el sello para abrir nuestra carta ✨</p>
+        </div>
+        <svg class="heart-decoration heart-right" viewBox="0 0 140 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M52 108C52 108 18 85 18 60C18 47 28 38 40 38C46 38 50 42 52 46C54 42 58 38 64 38C76 38 86 47 86 60C86 85 52 108 52 108Z" fill="url(#heartGradPink)" transform="rotate(-14 52 73)"/>
+            <path d="M98 62C98 62 78 49 78 35C78 27 84 22 91 22C94.5 22 97 24.5 98 27C99 24.5 101.5 22 105 22C112 22 118 27 118 35C118 49 98 62 98 62Z" fill="url(#heartGradSoft)" transform="rotate(12 98 42)"/>
+            <path d="M96 132C96 132 74 118 74 102C74 93 80.5 87 88 87C92 87 94.5 89.5 96 92C97.5 89.5 100 87 104 87C111.5 87 118 93 118 102C118 118 96 132 96 132Z" fill="url(#heartGradDark)" transform="rotate(8 96 109)"/>
+            <path d="M44 30C44 30 34 23 34 16C34 12.5 37 9.5 40.5 9.5C42 9.5 43.5 10.5 44 12C44.5 10.5 46 9.5 47.5 9.5C51 9.5 54 12.5 54 16C54 23 44 30 44 30Z" fill="#ff758f" opacity="0.85" transform="rotate(-18 44 20)"/>
+            <path d="M118 68L120.5 75.5L128 78L120.5 80.5L118 88L115.5 80.5L108 78L115.5 75.5L118 68Z" fill="#d4af37" opacity="0.75"/>
+            <path d="M56 124L57.8 129.2L63 131L57.8 132.8L56 138L54.2 132.8L49 131L54.2 129.2L56 124Z" fill="#d4af37" opacity="0.65"/>
+            <circle cx="24" cy="112" r="3" fill="#ff8fab" opacity="0.6"/>
+            <circle cx="72" cy="18" r="2.5" fill="#d4af37" opacity="0.5"/>
+        </svg>
+    </main>
+    <section id="card-screen" class="screen hidden">
+        <div class="card-container">
+            <header class="card-header">
+                <span class="badge">Espero esta cartita te guste mi princesa • Feliz 5 Meses</span>
+                    <h1>¡Felices 5 Meses, mi amor!</h1>
+                    <p class="subtitle">Que rápido pasaron 5 meses mi princesa hermosa, esta carta es PARA TI ❤️</p>
+            </header>
+
+            <article class="love-letter">
+                <p>
+                    Es mi segunda vez escribiendo una carta para ti, mi amor hermosa, espero te guste, y disculpa si te hice esperar todo el dia, pero quería que fuera algo especial y que te agarre de sorpresa 😍, mi princesa hermosa, desde que te conocí has sido la persona que mas me apoyado, la chica que siempre se preocupo por mi , la que me secaba de esos trances de estudio, la chica que me hacia reir, <strong>Quien imaginaria que nosotros seriamos enamorados</strong>, ademas se acerca nuestra primera navidad juntos, me queda decir que <strong>¡FELICES 5 MESES MI AMOR HERMOSA! ❤️</strong> 
+                </p>
+                <p>
+                    <strong>Gracias por todos estos meses haberme hecho tan feliz mi amor hermosa</strong>, la chica que siempre está ahí para mí, la cual mis padres tambien quieren, porfavor quedate, has las cosas bien mi amor hermosa, hay que hacernos pasitas juntos mi amor hermosa ❤️
+                </p>
+                <p class="signature">TE AMO MI AMOR HERMOSA, PRINCESA DE LOS CUENTOS ✨</p>
+            </article>
+
+            <div class="gallery-section">
+                <h2>Nuestros momentos juntos 📸</h2>
+                <p class="gallery-hint">(Toca cualquier foto para verla en grande)</p>
+
+                <div class="polaroid-grid">
+                    <!-- FOTO 1 -->
+                    <div class="polaroid" onclick="openModal('assets/Sus_primeras_flores.jpg', 'Mes 1: Donde todo comenzó ✨')">
+                        <img src="assets/Sus_primeras_flores.jpg" alt="Recuerdo 1" onerror="this.src='https://placehold.co/400x400/ffccd5/c9184a?text=Sus+primeras+flores'">
+                        <p class="caption">Mes 1: Donde todo comenzó y sus primeras flores ✨</p>
+                    </div>
+                    <!-- RECUERDO -->
+                    <div class="polaroid" onclick="openModal('assets/Playita.jpg', 'Recuerdo: Nuestas salidas a la playa 💕')">
+                        <img src="assets/Playita.jpg" alt="Recuerdo 2" onerror="this.src='https://placehold.co/400x400/ffccd5/c9184a?text=Playita'">
+                        <p class="caption">Recuerdo: Nuestras salidas a la playa 💕</p>
+                    </div>
+                    <!-- FOTO 2 -->
+                    <div class="polaroid" onclick="openModal('assets/Cumpleaños_1.jpg', 'Mes 2: Me celebro mi cumpleaños 💕')">
+                        <img src="assets/Cumpleaños_2.jpg" alt="Recuerdo 4" onerror="this.src='https://placehold.co/400x400/ffccd5/c9184a?text=Cumepleaños+2'">
+                        <p class="caption">Mes 2: Me celebro mi cumpleaños 💕</p>
+                    </div>
+                    <!-- FOTO 3 -->
+                    <div class="polaroid" onclick="openModal('assets/La_mejor_foto.jpg', 'Mes 3: Riéndonos como siempre 😍')">
+                        <img src="assets/La_mejor_foto.jpg" alt="Recuerdo 3" onerror="this.src='https://placehold.co/400x400/ffccd5/c9184a?text=La+mejor+foto'">
+                        <p class="caption">Recuerdo: La mejor foto😍</p>
+                    </div>
+                    <!-- FOTO 4 -->
+                    <!-- FOTO 5 -->
+                    <div class="polaroid" onclick="openModal('assets/Parque_Aguas.jpg', 'Recuerdo: ¡Y vamos por muchos más! 🥂❤️')">
+                        <img src="assets/Parque_Aguas.jpg" alt="Recuerdo 5" onerror="this.src='https://placehold.co/400x400/ffccd5/c9184a?text=Parque+Aguas'">
+                        <p class="caption">Recuerdo: ¡Y vamos por muchos más! 🥂❤️</p>
+                    </div>
+                    <div class="polaroid" onclick="openModal('assets/Chicles_Bomba.jpg', 'Mes 3: Mi lugar favorito es contigo 🥰')">
+                        <img src="assets/Chicles_Bomba.jpg" alt="Recuerdo 4" onerror="this.src='https://placehold.co/400x400/ffccd5/c9184a?text=Chicles+Bomba'">
+                        <p class="caption">Mes 3: Mi lugar favorito es contigo 🥰</p>
+                    </div>
+                    <!-- FOTOS FALTANTES AGREGADAS -->
+                    <div class="polaroid" onclick="openModal('assets/Cumpleaños_1.jpg', 'Celebrando juntos tu cumpleaños 🎂💕')">
+                        <img src="assets/Cumpleaños_1.jpg" alt="Cumpleaños 1" onerror="this.src='https://placehold.co/400x400/ffccd5/c9184a?text=Cumpleaños+1'">
+                        <p class="caption">Celebrando juntos tu cumpleaños 🎂💕</p>
+                    </div>
+                    <div class="polaroid" onclick="openModal('assets/Miraflores_piernas.jpg', 'Paseo por Miraflores ✨')">
+                        <img src="assets/Miraflores_piernas.jpg" alt="Miraflores" onerror="this.src='https://placehold.co/400x400/ffccd5/c9184a?text=Miraflores'">
+                        <p class="caption">Paseo por Miraflores ✨</p>
+                    </div>
+                    <div class="polaroid" onclick="openModal('assets/Princesa_bb.jpg', 'Mi princesa hermosa 👑❤️')">
+                        <img src="assets/Princesa_bb.jpg" alt="Princesa bb" onerror="this.src='https://placehold.co/400x400/ffccd5/c9184a?text=Princesa+bb'">
+                        <p class="caption">Mi princesa hermosa 👑❤️</p>
+                    </div>
+                    <div class="polaroid" onclick="openModal('assets/Spider.jpg', 'Modo Spider-Man 🕷️❤️')">
+                        <img src="assets/Spider.jpg" alt="Spider" onerror="this.src='https://placehold.co/400x400/ffccd5/c9184a?text=Spider'">
+                        <p class="caption">Modo Spider-Man 🕷️❤️</p>
+                    </div>
+                    <div class="polaroid" onclick="openModal('assets/Flores_amarillas.jpg', 'Tus flores amarillas 🌻✨')">
+                        <img src="assets/Flores_amarillas.jpg" alt="Flores amarillas" onerror="this.src='https://placehold.co/400x400/ffccd5/c9184a?text=Flores+amarillas'">
+                        <p class="caption">Tus flores amarillas 🌻✨</p>
+                    </div>
+                    <div class="polaroid" onclick="openModal('assets/Abrazo_fuente.jpg', 'Un abrazo que lo dice todo 💦❤️')">
+                        <img src="assets/Abrazo_fuente.jpg" alt="Abrazo en la fuente" onerror="this.src='https://placehold.co/400x400/ffccd5/c9184a?text=Abrazo+fuente'">
+                        <p class="caption">Un abrazo que lo dice todo 💦❤️</p>
+                    </div>
+                </div>
+            </div>
+            <article class="love-letter">
+                <p>
+                    Si hoy estás cansada, dudando o con la cabeza llena, respira tranquila: Aqui estare mi princesa hermosa, estare a tu lado siempre, <strong>para siempre</strong>, eres la mujer mas hermosa que mis ojos pueden ver mi amor hermosa sisisi, <strong>TE AMO PRINCESA</strong> ❤️
+                </p>
+            </article>
+
+            <div class="card-footer">
+                <p>Te Amo mucho mi amor hermosa, muchísimo ❤️</p>
+            </div>
+        </div>
+        <footer class="letter-footer">
+          <div class="letter-divider" aria-hidden="true">
+            <span></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#c9184a">
+              <path d="M12 21s-7.5-4.8-9.8-9.4C.6 8.3 2.7 4.5 6.4 4.5c2.1 0 3.7 1.1 4.6 2.5.9-1.4 2.5-2.5 4.6-2.5 3.7 0 5.8 3.8 4.2 7.1C19.5 16.2 12 21 12 21z"/>
+            </svg>
+            <span></span>
+          </div>
+
+          <p class="letter-closing-note">
+            Gracias por ser la persona que me ha hecho el hombre mas feliz en mi vida, por hacerme sentir amado y por compartir cada momento conmigo. Eres mi alegría, mi inspiración y mi todo. ¡Feliz 5 meses, mi amor, mi princesa hermosa!, se que me faltan fotitos lo siento❤️
+          </p>
+
+          <div class="letter-signature-box">
+            <span class="signature-label">Con todo mi ser</span>
+            <strong class="signature-name">SHARON · Rumbo al Mes 6</strong>
+          </div>
+        </footer>
+    </section>
+
+    <div id="photo-modal" class="modal hidden" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeModal()">✕</button>
+            <img id="modal-img" src="" alt="Foto ampliada">
+            <p id="modal-caption"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
